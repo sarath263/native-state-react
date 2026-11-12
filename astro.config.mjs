@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
 	site: 'https://sarath263.github.io',
-	base: '/',
+	base: '/native-state-react',
 	integrations: [
 		sitemap(),
 		starlight({
