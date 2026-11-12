@@ -1,0 +1,56 @@
+---
+title: Native global state for React
+description: Small, practical documentation for shared state in React—installation, hooks, paths, and the behavior to expect.
+template: splash
+hero:
+  tagline: Shared React state, without a state framework.
+  actions:
+    - text: Get started
+      link: ./getting-started/
+      icon: right-arrow
+    - text: API reference
+      link: ./reference/api/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+##### **`native-state-react`** is a small global state library for React. Initialize store with `<Root>`, read or update state with two hooks.
+
+```sh
+npm install native-state-react
+```
+
+```jsx
+const [name, setName] = useNativeState('state.user.name','James');
+```
+
+<CardGrid >
+	<Card title="Get started" icon="rocket">
+		Install the package, initialize your state, and build a working first example.
+		[Start here](./getting-started/)
+	</Card>
+	<Card title="Understand state paths" icon="pencil">
+		Learn how paths like `state.user.name` and `state.todos[0].done` address values.
+		[Read the guide](./guides/state-paths/)
+	</Card>
+	<Card title="Pick the right hook" icon="setting">
+		Use `useNativeState` to read and write, or `useNativeSelector` to read only.
+		[Compare selectors](./guides/selectors/)
+	</Card>
+</CardGrid>
+
+## The model
+
+There is one module-level store. `<Root>` seeds it once; components subscribe to values with `useNativeState` or `useNativeSelector`. String paths are the simplest way to read a specific value and update it.
+
+The library is deliberately small. It does not provide reducers, middleware, persistence, devtools, or separate store instances. Read [behavior and limitations](./reference/behavior/) before using it with server-rendered or multi-root apps.
+
+## Documentation map
+
+- **[Get started](./getting-started/)** — install and wire up the first app.
+- **[State paths](./guides/state-paths/)** — path format, arrays, and parent requirements.
+- **[Read and write state](./guides/read-and-write/)** — hook usage, setter behavior, and initialization.
+- **[Choose a selector](./guides/selectors/)** — path selectors versus function selectors.
+- **[API reference](./reference/api/)** — exact signatures and return values.
+- **[Troubleshooting](./reference/troubleshooting/)** — resolve common setup and update issues.

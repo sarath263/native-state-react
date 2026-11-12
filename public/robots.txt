@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /native-state-react/
+
+Sitemap: https://sarath263.github.io/native-state-react/sitemap-index.xml
